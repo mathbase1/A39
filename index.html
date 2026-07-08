@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A39 [Internal Bank Code] – Geometric sequences (simple ratio patterns; term-to-term rule; simple powers where used)</title>
+<style>
+:root{
+  --ink:#0f172a;
+  --muted:#64748b;
+  --blue:#2563eb;
+  --bg:#f8fafc;
+  --panel:#ffffff;
+  --border:#dbe2ea;
+  --good:#15803d;
+  --bad:#b91c1c;
+  --partial:#b45309;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:1180px;margin:0 auto;padding:14px 18px}
+.header-inner h1{margin:0 0 4px;font-size:1.35rem}
+.header-inner p{margin:0;color:var(--muted)}
+main{max-width:1180px;margin:18px auto 48px;padding:0 18px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 1px 0 rgba(15,23,42,.03)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.toolbar label{font-weight:700}
+.toolbar select,.toolbar button{font:inherit}
+.toolbar select{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--ink)}
+.toolbar .counter{margin-left:auto;color:var(--muted);font-weight:700}
+button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.secondary{background:#eef2ff;border-color:#c7d2fe;color:#1e3a8a}
+button:hover{filter:brightness(.98)}
+#questionHost{display:grid;gap:14px}
+.question-head{padding-bottom:6px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.question-head h2{margin:0 0 6px;font-size:1.25rem}
+.badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;font-size:.88rem;font-weight:800}
+.variant-note{color:var(--muted);font-size:.92rem;margin-top:4px}
+.section-card{border:1px solid var(--border);border-radius:16px;padding:14px;background:#fcfdff}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.section-label{font-weight:900;color:#1e3a8a}
+.section-total{font-weight:900;color:#15803d}
+.section-intro{display:grid;gap:8px;margin:6px 0 10px}
+.prompt-line{margin:6px 0}
+.exam-sequence,.exam-rule,.exam-context{font-size:1.18rem;padding:10px 12px;background:#fff;border:1px solid var(--border);border-radius:12px;font-weight:850}
+.exam-rule{display:inline-block;min-width:190px;text-align:center}
+.exam-context{font-weight:650}
+math.inline-math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.06em;vertical-align:middle}
+.exam-rule math.inline-math{font-size:1.14em}
+.choice-row math.inline-math,.answer-row label math.inline-math,.prompt-line math.inline-math,.note-body math.inline-math{font-size:1em}
+.subtask-card{border-top:1px dashed var(--border);padding-top:12px;margin-top:12px}
+.subtask-card:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.subtask-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.subtask-label{font-weight:900;color:#0f172a}
+.subtask-marks{font-weight:900;color:#15803d}
+.subtask-prompt .prompt-line{margin:6px 0}
+.answer-area{margin-top:10px;display:grid;gap:10px}
+.answer-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.answer-row label{font-weight:800;min-width:220px}
+.answer-input{width:300px;max-width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.answer-hint{color:var(--muted);font-size:.92rem}
+.choice-group{display:grid;gap:8px;margin-top:4px}
+.choice-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer}
+.choice-row input{margin-top:5px}
+.answer-input:disabled{background:#f1f5f9;color:#64748b;cursor:not-allowed}
+.choice-row.disabled{opacity:.75;cursor:not-allowed}
+.choice-row input:disabled{cursor:not-allowed}
+.part-feedback{min-height:1.2em;font-weight:700}
+.part-feedback.good{color:var(--good)}
+.part-feedback.bad{color:var(--bad)}
+.part-feedback.partial{color:var(--partial)}
+.field-ok{border-color:#16a34a !important;box-shadow:0 0 0 2px rgba(22,163,74,.15)}
+.field-bad{border-color:#dc2626 !important;box-shadow:0 0 0 2px rgba(220,38,38,.12)}
+.choice-box-ok{outline:2px solid rgba(22,163,74,.35);border-radius:12px}
+.choice-box-bad{outline:2px solid rgba(220,38,38,.28);border-radius:12px}
+#resultPanel p{margin:6px 0}
+.result-strong{font-weight:800}
+.muted{color:var(--muted)}
+#notesBox{display:grid;gap:12px;margin-top:16px}
+details.note-panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+details.note-panel summary{cursor:pointer;padding:12px 14px;font-weight:800;background:#f8fbff}
+.note-body{padding:12px 14px}
+.note-body p{margin:8px 0}
+#errorBox{display:none;margin-top:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:16px;padding:14px 16px;color:#991b1b}
+#errorBox pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (max-width:760px){
+  .toolbar .counter{width:100%;margin-left:0}
+  .answer-row label{min-width:120px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+  </div>
+</header>
+<main>
+  <noscript>
+    <div id="errorBox" style="display:block">
+      <strong>This page needs JavaScript enabled.</strong>
+      <p>Please open the HTML file in a normal browser with JavaScript turned on.</p>
+    </div>
+  </noscript>
+
+  <div class="toolbar panel">
+    <label for="markSel">Mark band</label>
+    <select id="markSel"></select>
+
+    <label for="qSel">Question variant</label>
+    <select id="qSel"></select>
+
+    <button id="prevBtn" aria-label="Previous question">← Prev</button>
+    <button id="nextBtn" aria-label="Next question">Next →</button>
+    <button id="randomBtn" class="secondary">Random variant</button>
+    <button id="clearAnswersBtn">Clear answers</button>
+    <button id="checkBtn" class="primary">Check answers</button>
+    <button id="revealBtn">Reveal answers</button>
+
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <div id="questionHost" class="panel"><p class="muted">Loading A39 geometric-sequences bank…</p></div>
+  <div id="resultPanel" class="panel"><p class="muted">Enter answers, then use Check answers.</p></div>
+  <div id="notesBox"></div>
+  <div id="errorBox"></div>
+</main>
+
+<script>
+window.addEventListener("error", function(ev){
+  const box = document.getElementById("errorBox");
+  if(!box) return;
+  box.style.display = "block";
+  box.innerHTML = "<strong>The page hit a JavaScript error.</strong><p>If something fails, this error message will help:</p><pre>" + String(ev.message || ev.error || "Unknown error") + "</pre>";
+});
+</script>
+
+<script>
+(() => {
+"use strict";
+
+const META = {
+  title: "A39 [Internal Bank Code] – Geometric sequences (simple ratio patterns; term-to-term rule; simple powers where used)",
+  subtitle: "Foundation / upper-Foundation geometric sequence practice • AQA / Pearson Edexcel / Eduqas-WJEC aligned",
+  teacherNotes: [
+    "A39 is an internal resource code, not an exam-board specification reference.",
+    "This bank is aligned to the shared GCSE sequence-family content for simple geometric progressions, where each term is multiplied or divided by the same positive ratio.",
+    "It focuses on simple ratio patterns, term-to-term generation, common-ratio recognition, missing-term completion, term-number and membership checks, sequence identification, simple pattern contexts and simple power rules where the rule is explicitly given.",
+    "It is intended for Foundation / upper-Foundation practice. Easy items use small integer multiply/divide rules. Higher-mark variants may include simple powers and term-number checks, but values are capped and all answers are exact integers.",
+    "It deliberately excludes geometric series and sums, compound interest, exponential graphs, negative common ratios, surd ratios, proof, logarithms, deriving advanced formulae, Fibonacci sequences, quadratic sequences and triangular/square/cube figurate sequences.",
+    "Displayed formulae and rule choices use MathML. Student-facing rules should not be shown using plain underscore-style notation."
+  ],
+  fullBankRule: [
+    "This page is a mark-band question-variant bank, not one fixed quiz paper.",
+    "Do not treat all 30 variants as one generated paper for repeat-cap purposes. The variants deliberately mix action types so the bank is not just repeated next-term calculation.",
+    "Each mark band has 6 generated variants. The Random variant button regenerates the current slot only.",
+    "The visible interface is intentionally limited to mark bands and question variants. There is no selected-quiz mode, no quiz profile and no practice/assessment mode selector."
+  ],
+  rngNotes: [
+    "Use positive integer ratios for multiplication variants, usually 2, 3, 4 or 5, with small starting values.",
+    "Use divide-by-2 or divide-by-3 variants only when all generated terms are integers.",
+    "Keep required generated values teacher-friendly: normally at or below 1000, with smaller caps in 1- and 2-mark variants. Multi-mark items must include varied actions such as common ratio, missing term, next term, term number, membership, rule choice or sequence identification.",
+    "Use simple powers only where the rule is displayed, for example a MathML rule equivalent to term n equals 2 to the power n, or term n equals a times r to the power n minus 1.",
+    "Do not ask students to derive a geometric nth term as a typed algebraic expression in this bank. They may use a given MathML rule to generate terms, identify a common ratio or find a term number for a generated value.",
+    "Do not use negative ratios, fractional answers, surd ratios, logarithms or geometric sums.",
+    "MCQ distractors must be visually unique and must stay inside A39 ratio/term-to-term language. Avoid future-bank distractors such as Fibonacci, quadratic or figurate sequence labels, and do not use duplicate-looking choices."
+  ],
+  dynamicValidationNotes: [
+    "Every generated question must have one unique intended answer for every captured field. Multi-mark variants must not ask for the same target term twice.",
+    "All number and integer fields are exact. No tolerance is needed for A39 because all generated answers are exact integers.",
+    "If a divide sequence is generated, every displayed and required term must remain an integer.",
+    "If asking for a common ratio as a number, use multiplication variants only unless the accepted answer is deliberately simple. Divide-by variants should normally use rule-choice MCQs.",
+    "If asking whether a value is in a sequence, include a Not in the sequence option whenever the target is not intended to be a term, and make the target close enough to be plausible but not actually in the generated sequence.",
+    "MCQs must have exactly one correct option. Do not create duplicate-looking choices or true-but-weaker distractors.",
+    "Reveal answers must create a permanent no-future-score state for the generated question, even if Clear answers is used afterwards."
+  ],
+  toolNotes: [
+    "This is an online auto-marked mark-band bank. Answer fields sit directly under each subquestion.",
+    "Random variant regenerates only the selected question variant and should change the mathematical values or the action targets, not just an internal key.",
+    "Check answers gives field-by-field feedback for the current generated variant.",
+    "Reveal answers shows answers but permanently prevents future score gain for that generated variant.",
+    "Clear answers clears typed entries but does not undo reveal score-locking."
+  ]
+};
+
+function byId(id){ return document.getElementById(id); }
+function escapeHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;"); }
+function randInt(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+function choice(arr){ return arr[randInt(0, arr.length - 1)]; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){
+    const j = randInt(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtInt(n){ return String(n).replace("-", "−"); }
+function ordinal(n){
+  const v = n % 100;
+  if(v >= 11 && v <= 13) return n + "th";
+  if(n % 10 === 1) return n + "st";
+  if(n % 10 === 2) return n + "nd";
+  if(n % 10 === 3) return n + "rd";
+  return n + "th";
+}
+
+function mn(n){ return `<mn>${escapeHtml(String(n).replace("-","−"))}</mn>`; }
+function mi(x){ return `<mi>${escapeHtml(x)}</mi>`; }
+function mo(x){ return `<mo>${escapeHtml(String(x).replace("-","−"))}</mo>`; }
+function mrow(html){ return `<mrow>${html}</mrow>`; }
+function msub(base, sub){ return `<msub>${base}${mrow(sub)}</msub>`; }
+function msup(base, sup){ return `<msup>${base}${mrow(sup)}</msup>`; }
+function mathWrap(html, label="formula"){
+  return `<math class="inline-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="${escapeHtml(label)}">${mrow(html)}</math>`;
+}
+function termSymbol(sub){ return msub(mi("u"), typeof sub === "number" ? mn(sub) : sub); }
+function nMinusOne(){ return mrow(mi("n") + mo("−") + mn(1)); }
+function rulePowerN(r){ return mathWrap(termSymbol(mi("n")) + mo("=") + msup(mn(r), mi("n")), `term n equals ${r} to the power n`); }
+function ruleGeo(a,r){
+  const power = msup(mn(r), nMinusOne());
+  const right = a === 1 ? power : mn(a) + mo("×") + power;
+  return mathWrap(termSymbol(mi("n")) + mo("=") + right, `term n equals ${a} times ${r} to the power n minus 1`);
+}
+function ruleGeoOption(a,r){ return { key:`${a}*${r}^(n-1)`, html:ruleGeo(a,r) }; }
+function htmlObj(html){ return { type:"html", html }; }
+function inlineMath(html, label="formula"){ return htmlObj(mathWrap(html, label)); }
+function lineHtml(...parts){ return { kind:"html-line", html: parts.map(p => typeof p === "string" ? escapeHtml(p) : p.html).join("") }; }
+function seqLine(values, label=""){ return { kind:"sequence", values, label }; }
+function contextLine(text){ return { kind:"context", text }; }
+function ruleLine(html){ return { kind:"rule", html }; }
+
+function geoTerms(a,r,count){ return Array.from({length:count}, (_,i)=>a * Math.pow(r,i)); }
+function divTerms(start,d,count){ return Array.from({length:count}, (_,i)=>start / Math.pow(d,i)); }
+function safeMulSeq(count, maxVal=1000, ratios=[2,3,4,5]){
+  for(let tries=0; tries<500; tries++){
+    const r = choice(ratios);
+    const a = randInt(1, Math.max(1, Math.floor(maxVal / Math.pow(r, count-1))));
+    const terms = geoTerms(a,r,count);
+    if(terms.every(v => Number.isInteger(v) && v > 0 && v <= maxVal)) return {a,r,terms};
+  }
+  const r = 2;
+  const a = 1;
+  return {a,r,terms:geoTerms(a,r,count)};
+}
+function safeDivSeq(count, maxStart=1000){
+  for(let tries=0; tries<500; tries++){
+    const d = choice([2,3]);
+    const final = randInt(1, d === 2 ? 12 : 6);
+    const start = final * Math.pow(d, count-1);
+    const terms = divTerms(start,d,count);
+    if(start <= maxStart && terms.every(v => Number.isInteger(v) && v > 0)) return {start,d,terms};
+  }
+  const d = 2;
+  const start = Math.pow(2,count-1);
+  return {start,d,terms:divTerms(start,d,count)};
+}
+function sampleDistinctRange(min, max, count){
+  const vals = [];
+  for(let n=min; n<=max; n++) vals.push(n);
+  return shuffle(vals).slice(0, count).sort((a,b)=>a-b);
+}
+function containsValue(arr, value){
+  return arr.some(v => v === value);
+}
+function nonMemberNear(terms){
+  for(let tries=0; tries<100; tries++){
+    const base = choice(terms.slice(1, Math.min(terms.length, 6)));
+    const candidate = base + choice([1,2,3,5,7,11]);
+    if(candidate > 0 && !containsValue(terms, candidate)) return candidate;
+  }
+  return terms[terms.length-1] + 1;
+}
+function memberTermNumber(terms, value){
+  const idx = terms.findIndex(v => v === value);
+  return idx >= 0 ? idx + 1 : null;
+}
+function memberChoiceField(value, termNo){
+  return makeChoiceField("Choose one", `${ordinal(termNo)} term`, [
+    `${ordinal(Math.max(1, termNo-1))} term`,
+    `${ordinal(termNo+1)} term`,
+    "Not in the sequence",
+    "Cannot tell"
+  ]);
+}
+function nonMemberChoiceField(termNo){
+  return makeChoiceField("Choose one", "Not in the sequence", [
+    `${ordinal(Math.max(1, termNo-1))} term`,
+    `${ordinal(termNo)} term`,
+    `${ordinal(termNo+1)} term`,
+    "Every whole number is in the sequence"
+  ]);
+}
+function nonGeometricLinearFrom(start, count){
+  const diff = choice([2,3,4,5,6]);
+  return Array.from({length:count}, (_,i)=>start + i*diff);
+}
+function nonGeometricAlmost(terms){
+  const arr = terms.slice();
+  const idx = Math.min(3, arr.length-1);
+  arr[idx] = arr[idx] + choice([1,2,3]);
+  return arr;
+}
+function sequenceText(values){ return values.map(v => escapeHtml(String(v).replace("-","−"))).join(", "); }
+function visibleOptionKey(value){
+  if(typeof value === "object" && value) return String(value.key ?? value.html ?? "").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+  return String(value ?? "").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+}
+function option(key, html){ return { key, html }; }
+function makeChoiceField(label, correctOption, distractorOptions){
+  const opts = [];
+  const seen = new Set();
+  function add(opt){
+    const key = visibleOptionKey(opt);
+    if(!key || seen.has(key)) return;
+    seen.add(key);
+    opts.push(typeof opt === "object" ? opt : { key, html: escapeHtml(String(opt)) });
+  }
+  add(correctOption);
+  distractorOptions.forEach(add);
+  if(opts.length < 4) throw new Error("Not enough visually unique MCQ options");
+  const selected = shuffle(opts.slice(0,4));
+  const correctKey = visibleOptionKey(correctOption);
+  const answerIndex = selected.findIndex(o => visibleOptionKey(o) === correctKey);
+  if(answerIndex < 0) throw new Error("Correct MCQ option lost");
+  return cField(label, selected, answerIndex);
+}
+function ruleChoiceMultiply(r){
+  return makeChoiceField("Choose one", `Multiply by ${r}`, [
+    `Add ${r} each time`,
+    `Divide by ${r}`,
+    `Multiply by ${r+1}`,
+    `Add ${r+1} each time`
+  ]);
+}
+function ruleChoiceDivide(d){
+  return makeChoiceField("Choose one", `Divide by ${d}`, [
+    `Multiply by ${d}`,
+    `Add ${d} each time`,
+    `Divide by ${d+1}`,
+    `Subtract ${d} each time`
+  ]);
+}
+function seqChoiceField(correctLabel, otherLabel){
+  return makeChoiceField("Choose one", correctLabel, [otherLabel, "Both sequences", "Neither sequence", "Cannot tell"]);
+}
+function formulaChoiceField(a,r){
+  const correct = ruleGeoOption(a,r);
+  const distractors = [
+    ruleGeoOption(a+1,r),
+    ruleGeoOption(a,r+1),
+    option(`add-${a}-${r}`, mathWrap(termSymbol(mi("n")) + mo("=") + mn(a) + mo("+") + mn(r) + mi("n"), "linear distractor")),
+    option(`powern-${r}`, rulePowerN(r))
+  ];
+  return makeChoiceField("Choose one", correct, distractors);
+}
+function q(slotKey, key, sections, meta={}){
+  return Object.assign({ id:slotKey, key, sections, marksTotal:sections.reduce((s,sec)=>s+sec.items.reduce((t,it)=>t+it.marks,0),0) }, meta);
+}
+function section(label, intro, items){ return { label, intro:intro||[], items:items||[] }; }
+function item(label, marks, promptLines, field){ return { label, marks, promptLines:Array.isArray(promptLines)?promptLines:[promptLines], field }; }
+function nField(label, value, display=null){ return { kind:"number", label, value, display: display==null?fmtInt(value):display }; }
+function iField(label, value, display=null){ return { kind:"integer", label, value, display: display==null?fmtInt(value):display }; }
+function cField(label, options, answerIndex){ return { kind:"choice", label, options, answerIndex, display: options[answerIndex] }; }
+function makeKey(slotKey){ return slotKey + "-v" + (++VARIANT_SERIAL) + "-" + randInt(10000,99999); }
+
+let VARIANT_SERIAL = 0;
+
+const TEMPLATES = {
+  "1M1": { mark:"1", generate(){
+    const show = randInt(3,5);
+    const g = safeMulSeq(show+1, 300, [2,3,4,5]);
+    return q("1M1", makeKey("1M1"), [section("", ["Here are the first terms of a geometric sequence.", seqLine(g.terms.slice(0,show).concat(["…"]))], [
+      item("",1,"Write down the next term.", nField("Next term", g.terms[show]))
+    ])], {signature:`1M1:${g.a}:${g.r}:${show}`});
+  }},
+  "1M2": { mark:"1", generate(){
+    const show = randInt(3,4);
+    const g = safeDivSeq(show+1, 500);
+    return q("1M2", makeKey("1M2"), [section("", ["Here are the first terms of a geometric sequence.", seqLine(g.terms.slice(0,show).concat(["…"]))], [
+      item("",1,"Write down the next term.", nField("Next term", g.terms[show]))
+    ])], {signature:`1M2:${g.start}:${g.d}:${show}`});
+  }},
+  "1M3": { mark:"1", generate(){
+    const g = safeMulSeq(4, 250, [2,3,4,5]);
+    return q("1M3", makeKey("1M3"), [section("", ["Here are the first four terms of a sequence.", seqLine(g.terms.concat(["…"]))], [
+      item("",1,"Which term-to-term rule is used?", ruleChoiceMultiply(g.r))
+    ])], {signature:`1M3:${g.a}:${g.r}`});
+  }},
+  "1M4": { mark:"1", generate(){
+    const g = safeMulSeq(5, 300, [2,3,4]);
+    const target = randInt(4,5);
+    return q("1M4", makeKey("1M4"), [section("", [contextLine(`A sequence starts with ${g.a}. The term-to-term rule is to multiply by ${g.r} each time.`)], [
+      item("",1,`Find the ${ordinal(target)} term.`, nField(`${ordinal(target)} term`, g.terms[target-1]))
+    ])], {signature:`1M4:${g.a}:${g.r}:${target}`});
+  }},
+  "1M5": { mark:"1", generate(){
+    const r = choice([2,3]);
+    const target = r === 3 ? randInt(2,5) : randInt(3,7);
+    const answer = Math.pow(r,target);
+    return q("1M5", makeKey("1M5"), [section("", ["The position-to-term rule for a sequence is", ruleLine(rulePowerN(r))], [
+      item("",1,lineHtml("Find ", inlineMath(termSymbol(target),`term ${target}`), "."), nField(inlineMath(termSymbol(target),`term ${target}`), answer))
+    ])], {signature:`1M5:${r}:${target}`});
+  }},
+  "1M6": { mark:"1", generate(){
+    const geo = safeMulSeq(4, 250, [2,3,4]);
+    const linear = nonGeometricLinearFrom(randInt(2,8),4);
+    const almost = nonGeometricAlmost(geo.terms);
+    const labels = shuffle(["A","B","C"]);
+    const geoLabel = labels[0];
+    const linearLabel = labels[1];
+    const almostLabel = labels[2];
+    const opts = shuffle([
+      option(geoLabel, `Sequence ${geoLabel}: ${sequenceText(geo.terms)}`),
+      option(linearLabel, `Sequence ${linearLabel}: ${sequenceText(linear)}`),
+      option(almostLabel, `Sequence ${almostLabel}: ${sequenceText(almost)}`),
+      option("none", "None of these")
+    ]);
+    const correctIndex = opts.findIndex(o => o.key === geoLabel);
+    return q("1M6", makeKey("1M6"), [section("", ["A geometric sequence is made by multiplying or dividing by the same number each time."], [
+      item("",1,"Which sequence is geometric?", cField("Choose one", opts, correctIndex))
+    ])], {signature:`1M6:${geo.a}:${geo.r}:${geoLabel}`});
+  }},
+
+  "2M1": { mark:"2", generate(){
+    const g = safeMulSeq(5, 500, [2,3,4]);
+    return q("2M1", makeKey("2M1"), [section("", ["Here are the first four terms of a geometric sequence.", seqLine(g.terms.slice(0,4).concat(["…"]))], [
+      item("(a)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+      item("(b)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+    ])], {signature:`2M1:${g.a}:${g.r}`});
+  }},
+  "2M2": { mark:"2", generate(){
+    const g = safeDivSeq(5, 800);
+    return q("2M2", makeKey("2M2"), [section("", ["Here are the first four terms of a geometric sequence.", seqLine(g.terms.slice(0,4).concat(["…"]))], [
+      item("(a)",1,"Which term-to-term rule is used?", ruleChoiceDivide(g.d)),
+      item("(b)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+    ])], {signature:`2M2:${g.start}:${g.d}`});
+  }},
+  "2M3": { mark:"2", generate(){
+    const g = safeMulSeq(5, 500, [2,3,4,5]);
+    return q("2M3", makeKey("2M3"), [section("", ["A geometric sequence is shown with one term missing.", seqLine([g.terms[0], "?", g.terms[2], g.terms[3], "…"])], [
+      item("(a)",1,"Write down the missing 2nd term.", nField("2nd term", g.terms[1])),
+      item("(b)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+    ])], {signature:`2M3:${g.a}:${g.r}`});
+  }},
+  "2M4": { mark:"2", generate(){
+    const g = safeMulSeq(6, 500, [2,3,4]);
+    const target = randInt(4,6);
+    return q("2M4", makeKey("2M4"), [section("", ["The position-to-term rule for a sequence is", ruleLine(ruleGeo(g.a,g.r))], [
+      item("(a)",1,lineHtml("Find ", inlineMath(termSymbol(1),"term 1"), "."), nField(inlineMath(termSymbol(1),"term 1"), g.terms[0])),
+      item("(b)",1,lineHtml("Find ", inlineMath(termSymbol(target),`term ${target}`), "."), nField(inlineMath(termSymbol(target),`term ${target}`), g.terms[target-1]))
+    ])], {signature:`2M4:${g.a}:${g.r}:${target}`});
+  }},
+  "2M5": { mark:"2", generate(){
+    const g = safeMulSeq(6, 600, [2,3,4]);
+    const target = randInt(3,5);
+    return q("2M5", makeKey("2M5"), [section("", [contextLine(`A pattern starts with ${g.a} counters. Each new pattern has ${g.r} times as many counters as the previous pattern.`)], [
+      item("(a)",1,`Find the number of counters in Pattern ${target}.`, nField(`Pattern ${target}`, g.terms[target-1])),
+      item("(b)",1,"Write down the common ratio.", nField("Common ratio", g.r))
+    ])], {signature:`2M5:${g.a}:${g.r}:${target}`});
+  }},
+  "2M6": { mark:"2", generate(){
+    const g = safeMulSeq(6, 600, [2,3,4]);
+    const target = randInt(3,5);
+    const nonMember = nonMemberNear(g.terms);
+    return q("2M6", makeKey("2M6"), [section("", ["Here are the first four terms of a geometric sequence.", seqLine(g.terms.slice(0,4).concat(["…"]))], [
+      item("(a)",1,`Is ${nonMember} in this sequence?`, nonMemberChoiceField(target)),
+      item("(b)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+    ])], {signature:`2M6:${g.a}:${g.r}:${nonMember}`});
+  }},
+
+  "3M1": { mark:"3", generate(){
+    const g = safeMulSeq(6, 800, [2,3,4]);
+    return q("3M1", makeKey("3M1"), [section("", ["A geometric sequence is shown with one term missing.", seqLine([g.terms[0], g.terms[1], "?", g.terms[3], "…"])], [
+      item("(a)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+      item("(b)",1,"Write down the missing 3rd term.", nField("3rd term", g.terms[2])),
+      item("(c)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+    ])], {signature:`3M1:${g.a}:${g.r}`});
+  }},
+  "3M2": { mark:"3", generate(){
+    const g = safeDivSeq(6, 900);
+    return q("3M2", makeKey("3M2"), [section("", ["A geometric sequence is shown from the 2nd term onwards.", seqLine(["?", g.terms[1], g.terms[2], g.terms[3], "…"])], [
+      item("(a)",1,"Which term-to-term rule is used?", ruleChoiceDivide(g.d)),
+      item("(b)",1,"Write down the missing 1st term.", nField("1st term", g.terms[0])),
+      item("(c)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+    ])], {signature:`3M2:${g.start}:${g.d}`});
+  }},
+  "3M3": { mark:"3", generate(){
+    const g = safeMulSeq(7, 800, [2,3,4]);
+    const targets = sampleDistinctRange(1, 6, 3);
+    return q("3M3", makeKey("3M3"), [section("", ["The position-to-term rule for a sequence is", ruleLine(ruleGeo(g.a,g.r))], targets.map((t,idx) =>
+      item(`(${String.fromCharCode(97+idx)})`,1,lineHtml("Find ", inlineMath(termSymbol(t),`term ${t}`), "."), nField(inlineMath(termSymbol(t),`term ${t}`), g.terms[t-1]))
+    ))], {signature:`3M3:${g.a}:${g.r}:${targets.join("-")}`});
+  }},
+  "3M4": { mark:"3", generate(){
+    const g = safeMulSeq(5, 800, [2,3,4]);
+    return q("3M4", makeKey("3M4"), [section("", ["A geometric sequence is shown with two terms missing.", seqLine([g.terms[0], g.terms[1], "?", "?", g.terms[4]])], [
+      item("(a)",1,"Write down the 3rd term.", nField("3rd term", g.terms[2])),
+      item("(b)",1,"Write down the 4th term.", nField("4th term", g.terms[3])),
+      item("(c)",1,"Write down the common ratio.", nField("Common ratio", g.r))
+    ])], {signature:`3M4:${g.a}:${g.r}`});
+  }},
+  "3M5": { mark:"3", generate(){
+    const geo = safeMulSeq(5, 600, [2,3,4]);
+    const lin = nonGeometricLinearFrom(randInt(2,12),5);
+    const geoLabel = Math.random() < 0.5 ? "A" : "B";
+    const otherLabel = geoLabel === "A" ? "B" : "A";
+    const rows = shuffle([
+      {label:`Sequence ${geoLabel}`, terms:geo.terms, geo:true},
+      {label:`Sequence ${otherLabel}`, terms:lin, geo:false}
+    ]);
+    return q("3M5", makeKey("3M5"), [section("", ["Two sequences are shown.", ...rows.map(r => seqLine(r.terms.slice(0,4).concat(["…"]), r.label))], [
+      item("(a)",1,"Which sequence is geometric?", seqChoiceField(`Sequence ${geoLabel}`, `Sequence ${otherLabel}`)),
+      item("(b)",1,"Write down the common ratio of the geometric sequence.", nField("Common ratio", geo.r)),
+      item("(c)",1,"Find the next term of the geometric sequence.", nField("Next term", geo.terms[4]))
+    ])], {signature:`3M5:${geo.a}:${geo.r}:${geoLabel}`});
+  }},
+  "3M6": { mark:"3", generate(){
+    const r = choice([2,3]);
+    const maxTarget = r === 3 ? 5 : 7;
+    const targets = sampleDistinctRange(2, maxTarget, 3);
+    return q("3M6", makeKey("3M6"), [section("", ["The position-to-term rule for a sequence is", ruleLine(rulePowerN(r))], targets.map((t,idx) =>
+      item(`(${String.fromCharCode(97+idx)})`,1,lineHtml("Find ", inlineMath(termSymbol(t),`term ${t}`), "."), nField(inlineMath(termSymbol(t),`term ${t}`), Math.pow(r,t)))
+    ))], {signature:`3M6:${r}:${targets.join("-")}`});
+  }},
+
+  "4M1": { mark:"4", generate(){
+    const g = safeMulSeq(7, 1000, [2,3]);
+    const target = randInt(5,7);
+    return q("4M1", makeKey("4M1"), [
+      section("(a)", ["Here are the first four terms of a geometric sequence.", seqLine(g.terms.slice(0,4).concat(["…"]))], [
+        item("(i)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+        item("(ii)",1,"Write down the next term.", nField("Next term", g.terms[4]))
+      ]),
+      section("(b)", ["Use the same sequence."], [
+        item("(i)",1,`Which term is equal to ${g.terms[target-1]}?`, iField("Term number", target)),
+        item("(ii)",1,`Is ${nonMemberNear(g.terms)} in this sequence?`, nonMemberChoiceField(target))
+      ])
+    ], {signature:`4M1:${g.a}:${g.r}:${target}`});
+  }},
+  "4M2": { mark:"4", generate(){
+    const g = safeMulSeq(7, 1000, [2,3]);
+    const target = randInt(5,7);
+    return q("4M2", makeKey("4M2"), [
+      section("(a)", ["The position-to-term rule for a sequence is", ruleLine(ruleGeo(g.a,g.r))], [
+        item("(i)",1,lineHtml("Find ", inlineMath(termSymbol(1),"term 1"), "."), nField(inlineMath(termSymbol(1),"term 1"), g.terms[0])),
+        item("(ii)",1,lineHtml("Find ", inlineMath(termSymbol(4),"term 4"), "."), nField(inlineMath(termSymbol(4),"term 4"), g.terms[3]))
+      ]),
+      section("(b)", ["Use the same rule."], [
+        item("(i)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+        item("(ii)",1,`Which term is equal to ${g.terms[target-1]}?`, iField("Term number", target))
+      ])
+    ], {signature:`4M2:${g.a}:${g.r}:${target}`});
+  }},
+  "4M3": { mark:"4", generate(){
+    const g = safeDivSeq(6, 1000);
+    const target = randInt(4,6);
+    return q("4M3", makeKey("4M3"), [
+      section("(a)", ["A geometric sequence is shown from the 2nd term onwards.", seqLine(["?", g.terms[1], g.terms[2], g.terms[3], "…"])], [
+        item("(i)",1,"Write down the missing 1st term.", nField("1st term", g.terms[0])),
+        item("(ii)",1,"Find the next term.", nField("Next term", g.terms[4]))
+      ]),
+      section("(b)", ["Use the same sequence."], [
+        item("(i)",1,"Which term-to-term rule is used?", ruleChoiceDivide(g.d)),
+        item("(ii)",1,`Which term is equal to ${g.terms[target-1]}?`, iField("Term number", target))
+      ])
+    ], {signature:`4M3:${g.start}:${g.d}:${target}`});
+  }},
+  "4M4": { mark:"4", generate(){
+    const geo = safeMulSeq(6, 1000, [2,3]);
+    const lin = nonGeometricLinearFrom(randInt(2,12),6);
+    const geoLabel = Math.random() < 0.5 ? "A" : "B";
+    const linLabel = geoLabel === "A" ? "B" : "A";
+    const rows = shuffle([
+      {label:`Sequence ${geoLabel}`, terms:geo.terms, geo:true},
+      {label:`Sequence ${linLabel}`, terms:lin, geo:false}
+    ]);
+    return q("4M4", makeKey("4M4"), [
+      section("(a)", ["Two sequences are shown.", ...rows.map(r => seqLine(r.terms.slice(0,4).concat(["…"]), r.label))], [
+        item("(i)",1,"Which sequence is geometric?", seqChoiceField(`Sequence ${geoLabel}`, `Sequence ${linLabel}`)),
+        item("(ii)",1,"Write down the common ratio of the geometric sequence.", nField("Common ratio", geo.r))
+      ]),
+      section("(b)", ["Use the geometric sequence."], [
+        item("(i)",1,"Find the next term.", nField("Next term", geo.terms[4])),
+        item("(ii)",1,"Find the term after that.", nField("Term after that", geo.terms[5]))
+      ])
+    ], {signature:`4M4:${geo.a}:${geo.r}:${geoLabel}`});
+  }},
+  "4M5": { mark:"4", generate(){
+    const g = safeMulSeq(7, 900, [2,3,4]);
+    const target = randInt(4,6);
+    return q("4M5", makeKey("4M5"), [
+      section("(a)", [contextLine(`A pattern starts with ${g.a} tiles. Each new pattern has ${g.r} times as many tiles as the previous pattern.`)], [
+        item("(i)",1,`Find the number of tiles in Pattern ${target}.`, nField(`Pattern ${target}`, g.terms[target-1])),
+        item("(ii)",1,"Write down the common ratio.", nField("Common ratio", g.r))
+      ]),
+      section("(b)", ["Use the same pattern."], [
+        item("(i)",1,`Find the number of tiles in Pattern ${target+1}.`, nField(`Pattern ${target+1}`, g.terms[target])),
+        item("(ii)",1,"Which statement is correct?", makeChoiceField("Choose one", `Each pattern has ${g.r} times as many tiles as the previous pattern.`, [
+          `Each pattern has ${g.r} more tiles than the previous pattern.`,
+          `Each pattern is divided by ${g.r}.`,
+          "The number of tiles stays the same.",
+          "The pattern is not geometric."
+        ]))
+      ])
+    ], {signature:`4M5:${g.a}:${g.r}:${target}`});
+  }},
+  "4M6": { mark:"4", generate(){
+    const g = safeMulSeq(6, 1000, [2,3,4]);
+    const nonMember = nonMemberNear(g.terms);
+    return q("4M6", makeKey("4M6"), [
+      section("(a)", ["A geometric sequence is shown with two terms missing.", seqLine([g.terms[0], "?", g.terms[2], "?", g.terms[4], "…"])], [
+        item("(i)",1,"Write down the 2nd term.", nField("2nd term", g.terms[1])),
+        item("(ii)",1,"Write down the 4th term.", nField("4th term", g.terms[3]))
+      ]),
+      section("(b)", ["Use the same sequence."], [
+        item("(i)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+        item("(ii)",1,`Is ${nonMember} in this sequence?`, nonMemberChoiceField(5))
+      ])
+    ], {signature:`4M6:${g.a}:${g.r}:${nonMember}`});
+  }},
+
+  "5M1": { mark:"5", generate(){
+    const g = safeMulSeq(8, 1000, [2,3]);
+    const target = randInt(6,8);
+    const nonMember = nonMemberNear(g.terms);
+    return q("5M1", makeKey("5M1"), [
+      section("(a)", ["A geometric sequence is shown with one term missing.", seqLine([g.terms[0], g.terms[1], "?", g.terms[3], "…"])], [
+        item("(i)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+        item("(ii)",1,"Write down the missing 3rd term.", nField("3rd term", g.terms[2]))
+      ]),
+      section("(b)", ["Use the same sequence."], [
+        item("(i)",1,"Write down the next term.", nField("Next term", g.terms[4])),
+        item("(ii)",1,`Which term is equal to ${g.terms[target-1]}?`, iField("Term number", target)),
+        item("(iii)",1,`Is ${nonMember} in this sequence?`, nonMemberChoiceField(target))
+      ])
+    ], {signature:`5M1:${g.a}:${g.r}:${target}`});
+  }},
+  "5M2": { mark:"5", generate(){
+    const g = safeMulSeq(7, 1000, [2,3]);
+    const target = randInt(5,7);
+    return q("5M2", makeKey("5M2"), [
+      section("(a)", ["The position-to-term rule for a sequence is", ruleLine(ruleGeo(g.a,g.r))], [
+        item("(i)",1,lineHtml("Find ", inlineMath(termSymbol(1),"term 1"), "."), nField(inlineMath(termSymbol(1),"term 1"), g.terms[0])),
+        item("(ii)",1,lineHtml("Find ", inlineMath(termSymbol(4),"term 4"), "."), nField(inlineMath(termSymbol(4),"term 4"), g.terms[3]))
+      ]),
+      section("(b)", ["Use the same rule."], [
+        item("(i)",1,"Write down the common ratio.", nField("Common ratio", g.r)),
+        item("(ii)",1,`Which term is equal to ${g.terms[target-1]}?`, iField("Term number", target)),
+        item("(iii)",1,"Which term-to-term rule is used?", ruleChoiceMultiply(g.r))
+      ])
+    ], {signature:`5M2:${g.a}:${g.r}:${target}`});
+  }},
+  "5M3": { mark:"5", generate(){
+    const g = safeDivSeq(7, 1000);
+    const target = randInt(5,7);
+    const nonMember = nonMemberNear(g.terms);
+    return q("5M3", makeKey("5M3"), [
+      section("(a)", [contextLine(`A sequence starts with ${g.start}. The term-to-term rule is to divide by ${g.d} each time.`), seqLine([g.terms[0], "?", g.terms[2], g.terms[3], "…"])], [
+        item("(i)",1,"Write down the missing 2nd term.", nField("2nd term", g.terms[1])),
+        item("(ii)",1,"Find the next term after the displayed sequence.", nField("Next term", g.terms[4]))
+      ]),
+      section("(b)", ["Use the same sequence."], [
+        item("(i)",1,"Which term-to-term rule is used?", ruleChoiceDivide(g.d)),
+        item("(ii)",1,`Which term is equal to ${g.terms[target-1]}?`, iField("Term number", target)),
+        item("(iii)",1,`Is ${nonMember} in this sequence?`, nonMemberChoiceField(target))
+      ])
+    ], {signature:`5M3:${g.start}:${g.d}:${target}`});
+  }},
+  "5M4": { mark:"5", generate(){
+    const geo = safeMulSeq(6, 1000, [2,3]);
+    const lin = nonGeometricLinearFrom(randInt(2,12),6);
+    const geoLabel = Math.random() < 0.5 ? "A" : "B";
+    const linLabel = geoLabel === "A" ? "B" : "A";
+    const rows = shuffle([
+      {label:`Sequence ${geoLabel}`, terms:geo.terms, geo:true},
+      {label:`Sequence ${linLabel}`, terms:lin, geo:false}
+    ]);
+    return q("5M4", makeKey("5M4"), [
+      section("(a)", ["Two sequences are shown.", ...rows.map(r => seqLine(r.terms.slice(0,4).concat(["…"]), r.label))], [
+        item("(i)",1,"Which sequence is geometric?", seqChoiceField(`Sequence ${geoLabel}`, `Sequence ${linLabel}`)),
+        item("(ii)",1,"Write down the common ratio of the geometric sequence.", nField("Common ratio", geo.r))
+      ]),
+      section("(b)", ["Use the geometric sequence."], [
+        item("(i)",1,"Find the next term.", nField("Next term", geo.terms[4])),
+        item("(ii)",1,"Find the term after that.", nField("Term after that", geo.terms[5])),
+        item("(iii)",1,"Which statement explains why it is geometric?", makeChoiceField("Choose one", "Each term is multiplied by the same number.", [
+          "Each term has the same amount added.",
+          "Each term is multiplied by a different number.",
+          "The terms go down by the same amount.",
+          "The sequence has no term-to-term rule."
+        ]))
+      ])
+    ], {signature:`5M4:${geo.a}:${geo.r}:${geoLabel}`});
+  }},
+  "5M5": { mark:"5", generate(){
+    const g = safeMulSeq(7, 1000, [2,3]);
+    const target = randInt(3,5);
+    const nonMember = nonMemberNear(g.terms);
+    return q("5M5", makeKey("5M5"), [
+      section("(a)", [contextLine(`A pattern starts with ${g.a} counters. Each new pattern has ${g.r} times as many counters as the previous pattern.`)], [
+        item("(i)",1,`Find the number of counters in Pattern ${target}.`, nField(`Pattern ${target}`, g.terms[target-1])),
+        item("(ii)",1,"Write down the common ratio.", nField("Common ratio", g.r))
+      ]),
+      section("(b)", ["Use the same pattern."], [
+        item("(i)",1,`Find the number of counters in Pattern ${target+1}.`, nField(`Pattern ${target+1}`, g.terms[target])),
+        item("(ii)",1,`Which pattern number has ${g.terms[target+1]} counters?`, iField("Pattern number", target+2)),
+        item("(iii)",1,`Is ${nonMember} in this pattern sequence?`, nonMemberChoiceField(target))
+      ])
+    ], {signature:`5M5:${g.a}:${g.r}:${target}`});
+  }},
+  "5M6": { mark:"5", generate(){
+    const useStartOne = Math.random() < 0.5;
+    const r = choice([2,3]);
+    const vals = n => useStartOne ? Math.pow(r,n-1) : Math.pow(r,n);
+    const formula = useStartOne ? mathWrap(termSymbol(mi("n")) + mo("=") + msup(mn(r), nMinusOne()), `term n equals ${r} to the power n minus 1`) : rulePowerN(r);
+    const target = r === 3 ? randInt(3,5) : randInt(4,6);
+    return q("5M6", makeKey("5M6"), [
+      section("(a)", ["The position-to-term rule for a sequence is", ruleLine(formula)], [
+        item("(i)",1,lineHtml("Find ", inlineMath(termSymbol(1),"term 1"), "."), nField(inlineMath(termSymbol(1),"term 1"), vals(1))),
+        item("(ii)",1,lineHtml("Find ", inlineMath(termSymbol(target),`term ${target}`), "."), nField(inlineMath(termSymbol(target),`term ${target}`), vals(target)))
+      ]),
+      section("(b)", ["Use the same rule."], [
+        item("(i)",1,"Write down the common ratio.", nField("Common ratio", r)),
+        item("(ii)",1,`Which term is equal to ${vals(target+1)}?`, iField("Term number", target+1)),
+        item("(iii)",1,"Which term-to-term rule is used?", ruleChoiceMultiply(r))
+      ])
+    ], {signature:`5M6:${r}:${useStartOne}:${target}`});
+  }}
+};
+
+const SLOT_KEYS_BY_MARK = {
+  "1":["1M1","1M2","1M3","1M4","1M5","1M6"],
+  "2":["2M1","2M2","2M3","2M4","2M5","2M6"],
+  "3":["3M1","3M2","3M3","3M4","3M5","3M6"],
+  "4":["4M1","4M2","4M3","4M4","4M5","4M6"],
+  "5":["5M1","5M2","5M3","5M4","5M5","5M6"]
+};
+let GENERATED = {};
+const STATE = { responses:{}, bestScoreByQuestion:{}, lastCheckedScore:{}, checked:{}, revealed:{}, revealedOnce:{}, scoreLocked:{} };
+
+function clearQuestionState(qkey){
+  delete STATE.responses[qkey];
+  delete STATE.bestScoreByQuestion[qkey];
+  delete STATE.lastCheckedScore[qkey];
+  delete STATE.checked[qkey];
+  delete STATE.revealed[qkey];
+  delete STATE.revealedOnce[qkey];
+  delete STATE.scoreLocked[qkey];
+}
+function generateSlot(slotKey){
+  const old = GENERATED[slotKey];
+  let qn = null;
+  for(let tries=0; tries<150; tries++){
+    try{ qn = TEMPLATES[slotKey].generate(); break; } catch(err){ qn = null; }
+  }
+  if(!qn) qn = TEMPLATES[slotKey].generate();
+  if(old && old.key !== qn.key) clearQuestionState(old.key);
+  GENERATED[slotKey] = qn;
+}
+function initGeneratedAll(){ Object.keys(TEMPLATES).forEach(generateSlot); }
+function allSlotKeys(){ return Object.values(SLOT_KEYS_BY_MARK).flat(); }
+function allQuestions(){ return allSlotKeys().map(k => GENERATED[k]).filter(Boolean); }
+function questionState(qkey){
+  if(!STATE.responses[qkey]) STATE.responses[qkey] = {};
+  return {
+    responses: STATE.responses[qkey],
+    checked: !!STATE.checked[qkey],
+    revealed: !!STATE.revealed[qkey],
+    revealedOnce: !!STATE.revealedOnce[qkey],
+    scoreLocked: !!STATE.scoreLocked[qkey] || !!STATE.revealedOnce[qkey],
+    lastChecked: STATE.lastCheckedScore[qkey] ?? null,
+    best: STATE.bestScoreByQuestion[qkey] ?? 0
+  };
+}
+function totalAvailable(){ return allQuestions().reduce((s,q)=>s+q.marksTotal,0); }
+function totalScore(){ return allQuestions().reduce((s,q)=>s+(STATE.bestScoreByQuestion[q.key] || 0),0); }
+function stableKey(qkey, sectionIndex, itemIndex){ return qkey + "__s" + sectionIndex + "__i" + itemIndex; }
+function parseNumber(raw){
+  let s = String(raw ?? "").trim().replace(/−/g,"-").replace(/\u00A0/g," ").replace(/,/g,"").replace(/\s+/g," ");
+  if(!s) return null;
+  s = s.replace(/^(?:term|term number|pattern|pattern number|common ratio|ratio|answer)\s*=\s*/i, "").trim();
+  s = s.replace(/\b(st|nd|rd|th)\b/gi, "");
+  s = s.replace(/^\(\s*/, "").replace(/\s*\)$/, "").trim();
+  const direct = Number(s);
+  if(Number.isFinite(direct)) return direct;
+  const matches = s.match(/[-+]?\d+(?:\.\d+)?/g);
+  if(matches && matches.length === 1){
+    const n = Number(matches[0]);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+function isCorrect(field, raw){
+  if(field.kind === "integer"){
+    const n = parseNumber(raw);
+    return n !== null && Number.isInteger(n) && n === field.value;
+  }
+  if(field.kind === "number"){
+    const n = parseNumber(raw);
+    return n !== null && Math.abs(n - field.value) < 1e-9;
+  }
+  if(field.kind === "choice") return String(raw) === String(field.answerIndex);
+  return false;
+}
+function fieldHint(field){
+  if(field.kind === "choice") return "Select one option.";
+  if(field.kind === "integer") return "Enter an exact whole-number term position. Ordinal text such as 'th' is ignored.";
+  return "Enter an exact number. Simple text is ignored if there is only one number.";
+}
+function renderInlineThing(value){
+  if(value && typeof value === "object" && value.type === "html") return value.html;
+  if(value && typeof value === "object" && value.html) return value.html;
+  return escapeHtml(String(value ?? ""));
+}
+function renderPromptLine(line){
+  if(typeof line === "string") return `<div class="prompt-line">${escapeHtml(line)}</div>`;
+  if(!line || typeof line !== "object") return "";
+  if(line.kind === "html-line") return `<div class="prompt-line">${line.html}</div>`;
+  if(line.kind === "sequence"){
+    const prefix = line.label ? `<span>${escapeHtml(line.label)}: </span>` : "";
+    return `<div class="exam-sequence">${prefix}${line.values.map(v=>escapeHtml(String(v).replace("-","−"))).join(", ")}</div>`;
+  }
+  if(line.kind === "rule") return `<div class="exam-rule">${line.html}</div>`;
+  if(line.kind === "context") return `<div class="exam-context">${escapeHtml(line.text)}</div>`;
+  return "";
+}
+function renderPromptLines(lines){ return (lines || []).map(renderPromptLine).join(""); }
+function renderNotes(){
+  const host = byId("notesBox");
+  const sections = [
+    ["Teacher-facing A39 notes", META.teacherNotes],
+    ["Mark-band / question-variant notes", META.fullBankRule],
+    ["RNG / generator notes", META.rngNotes],
+    ["Dynamic validation notes", META.dynamicValidationNotes],
+    ["Tool / delivery notes", META.toolNotes]
+  ];
+  host.innerHTML = sections.map(([title, items], idx) =>
+    `<details class="note-panel"${idx===0 ? " open":""}><summary>${escapeHtml(title)}</summary><div class="note-body">${items.map(t=>`<p>${escapeHtml(t)}</p>`).join("")}</div></details>`
+  ).join("");
+}
+function renderField(question, sectionIndex, itemIndex, field){
+  const key = stableKey(question.key, sectionIndex, itemIndex);
+  const qs = questionState(question.key);
+  if(field.kind === "number" || field.kind === "integer"){
+    return `
+      <div class="answer-area">
+        <div class="answer-row">
+          <label for="${key}">${renderInlineThing(field.label)}:</label>
+          <input id="${key}" class="answer-input" type="text" inputmode="text" value="${escapeHtml(qs.responses[key] || "")}" placeholder="answer">
+        </div>
+        <div class="answer-hint">${escapeHtml(fieldHint(field))}</div>
+        <div class="part-feedback" id="status_${key}"></div>
+      </div>`;
+  }
+  if(field.kind === "choice"){
+    return `
+      <div class="answer-area">
+        <div class="answer-row"><label>${escapeHtml(field.label)}:</label></div>
+        <div class="choice-group" id="cg_${key}">
+          ${field.options.map((opt, idx) => `
+            <label class="choice-row">
+              <input type="radio" name="${key}" value="${idx}" ${String(qs.responses[key])===String(idx) ? "checked":""}>
+              <span>${renderInlineThing(opt)}</span>
+            </label>`).join("")}
+        </div>
+        <div class="answer-hint">${escapeHtml(fieldHint(field))}</div>
+        <div class="part-feedback" id="status_${key}"></div>
+      </div>`;
+  }
+  return "";
+}
+function currentQuestion(){ const slotKey = byId("qSel") ? byId("qSel").value : null; return GENERATED[slotKey]; }
+function renderQuestion(){
+  const question = currentQuestion();
+  const host = byId("questionHost");
+  if(!question){ host.innerHTML = `<p class="muted">No question is selected.</p>`; updateCounter(); return; }
+  host.innerHTML = `
+    <div class="question-head">
+      <h2>${escapeHtml(question.id)}<span class="badge">${question.marksTotal} marks</span></h2>
+      <div class="variant-note">Generated variant: ${escapeHtml(question.key)}</div>
+    </div>`;
+  question.sections.forEach((sec, sectionIndex) => {
+    const secTotal = sec.items.reduce((s,it)=>s+it.marks,0);
+    const card = document.createElement("div");
+    card.className = "section-card";
+    let html = `
+      <div class="section-top">
+        <div class="section-label">${escapeHtml(sec.label || "Question")}</div>
+        <div class="section-total">[${secTotal}]</div>
+      </div>
+      ${sec.intro.length ? `<div class="section-intro">${renderPromptLines(sec.intro)}</div>` : ""}`;
+    sec.items.forEach((it, itemIndex) => {
+      const label = sec.label ? `${sec.label}${it.label || ""}` : (it.label || "Question");
+      html += `
+        <div class="subtask-card">
+          <div class="subtask-top">
+            <div class="subtask-label">${escapeHtml(label)}</div>
+            <div class="subtask-marks">[${it.marks}]</div>
+          </div>
+          <div class="subtask-prompt">${renderPromptLines(it.promptLines)}</div>
+          ${renderField(question, sectionIndex, itemIndex, it.field)}
+        </div>`;
+    });
+    card.innerHTML = html;
+    host.appendChild(card);
+  });
+  bindInputs(question);
+  applyState(question);
+  updateCounter();
+}
+function bindInputs(question){
+  const qs = questionState(question.key);
+  const inputLocked = qs.revealed;
+  question.sections.forEach((sec, sectionIndex) => {
+    sec.items.forEach((it, itemIndex) => {
+      const key = stableKey(question.key, sectionIndex, itemIndex);
+      if(it.field.kind === "number" || it.field.kind === "integer"){
+        const el = byId(key);
+        if(el){
+          el.disabled = inputLocked;
+          el.addEventListener("input", () => {
+            if(inputLocked) return;
+            const qsNow = questionState(question.key);
+            qsNow.responses[key] = el.value;
+            STATE.responses[question.key] = qsNow.responses;
+            STATE.checked[question.key] = false;
+            STATE.revealed[question.key] = false;
+            STATE.lastCheckedScore[question.key] = null;
+            applyState(question);
+          });
+        }
+      } else if(it.field.kind === "choice"){
+        const group = byId("cg_" + key);
+        if(group){
+          group.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.disabled = inputLocked;
+            r.addEventListener("change", () => {
+              if(inputLocked) return;
+              const qsNow = questionState(question.key);
+              qsNow.responses[key] = r.value;
+              STATE.responses[question.key] = qsNow.responses;
+              STATE.checked[question.key] = false;
+              STATE.revealed[question.key] = false;
+              STATE.lastCheckedScore[question.key] = null;
+              applyState(question);
+            });
+          });
+        }
+      }
+    });
+  });
+}
+function setChoiceDisabledStyle(group){
+  if(!group) return;
+  const disabled = Array.from(group.querySelectorAll('input[type="radio"]')).some(r => r.disabled);
+  group.querySelectorAll('.choice-row').forEach(row => row.classList.toggle("disabled", disabled));
+}
+function applyState(question){
+  const qs = questionState(question.key);
+  question.sections.forEach((sec, sectionIndex) => {
+    sec.items.forEach((it, itemIndex) => {
+      const key = stableKey(question.key, sectionIndex, itemIndex);
+      const status = byId(`status_${key}`);
+      if(!status) return;
+      status.className = "part-feedback";
+      if(it.field.kind === "number" || it.field.kind === "integer"){
+        const el = byId(key);
+        if(!el) return;
+        el.classList.remove("field-ok","field-bad");
+        el.disabled = qs.revealed;
+        if(qs.revealed){
+          el.value = it.field.display;
+          el.classList.add("field-ok");
+          status.classList.add("good");
+          status.textContent = "Answer shown.";
+          return;
+        }
+        if(qs.checked){
+          const ok = isCorrect(it.field, qs.responses[key]);
+          if(ok){
+            el.classList.add("field-ok");
+            status.classList.add("good");
+            status.textContent = `Correct: ${it.marks}/${it.marks}`;
+          } else {
+            el.classList.add("field-bad");
+            status.classList.add("bad");
+            status.textContent = qs.scoreLocked ? `Practice check only: 0/${it.marks} (score locked)` : `Not correct yet: 0/${it.marks}`;
+          }
+        }
+      } else if(it.field.kind === "choice"){
+        const group = byId("cg_" + key);
+        if(!group) return;
+        group.classList.remove("choice-box-ok","choice-box-bad");
+        group.querySelectorAll('input[type="radio"]').forEach(r => { r.disabled = qs.revealed; });
+        setChoiceDisabledStyle(group);
+        if(qs.revealed){
+          group.querySelectorAll('input[type="radio"]').forEach((r, idx) => { r.checked = idx === it.field.answerIndex; });
+          group.classList.add("choice-box-ok");
+          status.classList.add("good");
+          status.textContent = "Answer shown.";
+          return;
+        }
+        if(qs.checked){
+          const ok = isCorrect(it.field, qs.responses[key]);
+          if(ok){
+            group.classList.add("choice-box-ok");
+            status.classList.add("good");
+            status.textContent = `Correct: ${it.marks}/${it.marks}`;
+          } else {
+            group.classList.add("choice-box-bad");
+            status.classList.add("bad");
+            status.textContent = qs.scoreLocked ? `Practice check only: 0/${it.marks} (score locked)` : `Not correct yet: 0/${it.marks}`;
+          }
+        }
+      }
+    });
+  });
+  updateResultPanel(question, qs);
+}
+function updateResultPanel(question, qs){
+  const total = totalAvailable();
+  const score = totalScore();
+  if(qs.revealed){
+    byId("resultPanel").innerHTML = `<p><span class="result-strong">${escapeHtml(question.id)}</span> answers revealed.</p><p class="muted">This generated variant is now score-locked. Revealed answers will not add marks.</p><p class="muted">Score: ${score} / ${total}</p>`;
+  } else if(qs.checked && qs.lastChecked != null){
+    if(qs.scoreLocked){
+      byId("resultPanel").innerHTML = `<p><span class="result-strong">${escapeHtml(question.id)}</span> practice check: <span class="result-strong">${qs.lastChecked} / ${question.marksTotal}</span></p><p class="muted">This generated variant is score-locked because answers were revealed earlier. The score has not increased.</p><p class="muted">Score: ${score} / ${total}</p>`;
+    } else {
+      byId("resultPanel").innerHTML = `<p><span class="result-strong">${escapeHtml(question.id)}</span> score: <span class="result-strong">${qs.lastChecked} / ${question.marksTotal}</span></p><p class="muted">Best score is kept for this generated variant after repeated checks.</p><p class="muted">Score: ${score} / ${total}</p>`;
+    }
+  } else if(qs.scoreLocked){
+    byId("resultPanel").innerHTML = `<p><span class="result-strong">${escapeHtml(question.id)}</span> is score-locked because answers were revealed earlier.</p><p class="muted">You may clear and re-enter answers for feedback, but this generated variant can no longer add marks.</p><p class="muted">Score: ${score} / ${total}</p>`;
+  } else {
+    byId("resultPanel").innerHTML = `<p><span class="result-strong">${escapeHtml(question.id)}</span> is ready.</p><p class="muted">Enter answers, then use Check answers. Repeated checks are allowed.</p><p class="muted">Score: ${score} / ${total}</p>`;
+  }
+}
+function collectCurrentScore(question, qs){
+  let total = 0;
+  question.sections.forEach((sec, sectionIndex) => {
+    sec.items.forEach((it, itemIndex) => {
+      const key = stableKey(question.key, sectionIndex, itemIndex);
+      if(it.field.kind === "number" || it.field.kind === "integer"){
+        const el = byId(key);
+        const raw = el ? el.value : qs.responses[key];
+        qs.responses[key] = raw;
+        if(isCorrect(it.field, raw)) total += it.marks;
+      } else if(it.field.kind === "choice"){
+        if(isCorrect(it.field, qs.responses[key])) total += it.marks;
+      }
+    });
+  });
+  STATE.responses[question.key] = qs.responses;
+  return total;
+}
+function markCurrent(){
+  const question = currentQuestion();
+  if(!question) return;
+  const qs = questionState(question.key);
+  const total = collectCurrentScore(question, qs);
+  STATE.checked[question.key] = true;
+  STATE.lastCheckedScore[question.key] = total;
+  if(!(qs.revealed || qs.scoreLocked || qs.revealedOnce)){
+    STATE.bestScoreByQuestion[question.key] = Math.max(STATE.bestScoreByQuestion[question.key] || 0, total);
+  } else {
+    STATE.scoreLocked[question.key] = true;
+  }
+  applyState(question);
+  updateCounter();
+}
+function revealCurrent(){
+  const question = currentQuestion();
+  if(!question) return;
+  STATE.revealedOnce[question.key] = true;
+  STATE.scoreLocked[question.key] = true;
+  STATE.revealed[question.key] = true;
+  STATE.checked[question.key] = false;
+  STATE.lastCheckedScore[question.key] = null;
+  applyState(question);
+  updateCounter();
+}
+function clearCurrent(){
+  const question = currentQuestion();
+  if(!question) return;
+  const wasRevealedOnce = !!STATE.revealedOnce[question.key];
+  STATE.responses[question.key] = {};
+  STATE.checked[question.key] = false;
+  STATE.revealed[question.key] = false;
+  STATE.lastCheckedScore[question.key] = null;
+  STATE.scoreLocked[question.key] = !!wasRevealedOnce;
+  renderQuestion();
+}
+function renderSelectors(){
+  const markSel = byId("markSel");
+  const qSel = byId("qSel");
+  const oldMark = markSel.value;
+  const oldSlot = qSel.value;
+  const marks = Object.keys(SLOT_KEYS_BY_MARK).sort((a,b)=>Number(a)-Number(b));
+  markSel.innerHTML = marks.map(m => `<option value="${m}">${m} mark${m==="1"?"":"s"}</option>`).join("");
+  markSel.value = marks.includes(oldMark) ? oldMark : marks[0];
+  const list = SLOT_KEYS_BY_MARK[markSel.value];
+  qSel.innerHTML = list.map(slotKey => `<option value="${slotKey}">${escapeHtml(GENERATED[slotKey].id)}</option>`).join("");
+  qSel.value = list.includes(oldSlot) ? oldSlot : list[0];
+}
+function stepQuestion(delta){
+  const list = SLOT_KEYS_BY_MARK[byId("markSel").value];
+  const qSel = byId("qSel");
+  let idx = list.indexOf(qSel.value);
+  if(idx < 0) idx = 0;
+  idx = (idx + delta + list.length) % list.length;
+  qSel.value = list[idx];
+  renderQuestion();
+}
+function regenerateCurrentVariant(){
+  const slotKey = byId("qSel").value;
+  if(!slotKey) return;
+  generateSlot(slotKey);
+  renderQuestion();
+}
+function updateCounter(){
+  const mark = byId("markSel").value;
+  const list = SLOT_KEYS_BY_MARK[mark];
+  const idx = list.indexOf(byId("qSel").value) + 1;
+  byId("counter").textContent = `Question ${Math.max(idx,1)} of ${list.length} in the ${mark}-mark section • Score ${totalScore()} / ${totalAvailable()}`;
+}
+function init(){
+  byId("title").textContent = META.title;
+  byId("subtitle").textContent = META.subtitle;
+  initGeneratedAll();
+  renderNotes();
+  renderSelectors();
+  renderQuestion();
+  byId("markSel").addEventListener("change", () => { renderSelectors(); renderQuestion(); });
+  byId("qSel").addEventListener("change", renderQuestion);
+  byId("prevBtn").addEventListener("click", () => stepQuestion(-1));
+  byId("nextBtn").addEventListener("click", () => stepQuestion(1));
+  byId("randomBtn").addEventListener("click", regenerateCurrentVariant);
+  byId("clearAnswersBtn").addEventListener("click", clearCurrent);
+  byId("checkBtn").addEventListener("click", markCurrent);
+  byId("revealBtn").addEventListener("click", revealCurrent);
+}
+window.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
